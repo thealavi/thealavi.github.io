@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Secret For You</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg"></div>
+<div class="stars"></div>
+<div class="glow"></div>
+<main class="screen">
+<section class="panel question" id="question">
+<h1>یه سؤال ازت دارم...</h1>
+<p>بنیامین، آماده‌ای یه چیز جالب ببینی؟</p>
+<button class="btn" id="start">آره، نشون بده</button>
+</section>
+<section class="panel hidden" id="loading">
+<div class="diamond-wrap">
+<svg class="diamond" viewBox="0 0 100 100" fill="none">
+<path d="M50 4L91 36L50 96L9 36L50 4Z" stroke="#E9D5FF" stroke-width="2"/>
+<path d="M9 36H91M31 36L50 96L69 36L50 4L31 36Z" stroke="#C084FC" stroke-width="1.5"/>
+<path d="M9 36L31 36L50 4L69 36L91 36" stroke="#fff" opacity=".7"/>
+</svg>
+</div>
+<div class="loading-title">در حال آماده‌سازی پیام...</div>
+<div class="loading-sub">یه سورپرایز کوچیک در راهه</div>
+<div class="track"><div class="progress" id="progress"></div></div>
+<div class="percent" id="percent">0%</div>
+</section>
+<section class="panel final hidden" id="final">
+<svg class="final-diamond" viewBox="0 0 100 100" fill="none">
+<path d="M50 4L91 36L50 96L9 36L50 4Z" stroke="#E9D5FF" stroke-width="2"/>
+<path d="M9 36H91M31 36L50 96L69 36L50 4" stroke="#C084FC" stroke-width="1.5"/>
+</svg>
+<h2>یک پیام مهم برای تو <span>بنیامین</span></h2>
+<p class="desc">یه حرفی هست که مدت‌هاست می‌خوام بهت بگم...</p>
+<button class="btn" id="reveal">باز کردن پیام</button>
+<section class="message" id="message">
+<div class="inner">
+<div class="content">
+<div class="line"></div>
+<div class="hello">میشه دوستیمون مثل قدیم بشه؟</div>
+<div class="face">ヾ(•ω•`)o</div>
+</div>
+</div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
