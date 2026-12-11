@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="MTA Mobile server browser">
+  <title>MTA Mobile</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MTA Mobile home">
+        <span class="brand-mark">M</span>
+        <span>MTA <b>MOBILE</b><small>SERVER BROWSER</small></span>
+      </a>
+      <button class="icon-btn" id="themeInfo" aria-label="About">ⓘ</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span class="pulse"></span> COMMUNITY SERVER BROWSER</div>
+        <h1>Find your next<br><span>server.</span></h1>
+        <p>Browse your favorite Multi Theft Auto servers in one place.</p>
+        <div class="hero-stats">
+          <div><strong id="serverCount">0</strong><small>SAVED SERVERS</small></div>
+          <div><strong>Android</strong><small>READY UI</small></div>
+          <div><strong>v1.0</strong><small>PREVIEW</small></div>
+        </div>
+      </section>
+
+      <section class="toolbar">
+        <label class="search">
+          <span>⌕</span>
+          <input id="searchInput" type="search" placeholder="Search servers or address…" autocomplete="off">
+        </label>
+        <button class="primary-btn" id="addServerBtn">＋ <span>Add</span></button>
+      </section>
+
+      <nav class="tabs" aria-label="Server filters">
+        <button class="tab active" data-filter="all">My servers</button>
+        <button class="tab" data-filter="favorites">Favorites <span id="favoriteCount">0</span></button>
+      </nav>
+
+      <section id="serverList" class="server-list" aria-live="polite"></section>
+
+      <section class="empty-note">
+        <span class="note-icon">✦</span>
+        <div><b>Getting started</b><p>Add an MTA server using its IP address and port. Live status and the public server directory will be connected in a later step.</p></div>
+      </section>
+    </main>
+
+    <footer>
+      <span>MTA MOBILE <b>·</b> COMMUNITY PROJECT</span>
+      <span>Not affiliated with Multi Theft Auto.</span>
+    </footer>
+  </div>
+
+  <dialog id="serverDialog">
+    <form method="dialog" id="serverForm">
+      <div class="dialog-head"><div><span class="eyebrow">SERVER DIRECTORY</span><h2>Add a server</h2></div><button class="icon-btn" value="cancel" aria-label="Close">✕</button></div>
+      <label>Server name<input id="nameInput" maxlength="48" placeholder="My MTA Server" required></label>
+      <div class="field-row">
+        <label>IP address / hostname<input id="hostInput" maxlength="180" placeholder="play.example.com" required></label>
+        <label class="port-field">Port<input id="portInput" type="number" min="1" max="65535" value="22003" required></label>
+      </div>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button class="secondary-btn" value="cancel">Cancel</button><button class="primary-btn" id="saveServerBtn" value="default">Save server</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="infoDialog">
+    <form method="dialog">
+      <div class="dialog-head"><h2>About MTA Mobile</h2><button class="icon-btn" value="cancel">✕</button></div>
+      <p class="about-copy">This is an early server-browser interface. It does not launch the MTA game client. Server entries are stored on this device. Real-time status and public directory support are not connected yet.</p>
+      <button class="primary-btn full" value="cancel">Got it</button>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
