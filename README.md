@@ -1,1 +1,0 @@
-# thealavi.github.io
