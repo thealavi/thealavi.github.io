@@ -1,1 +1,339 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جی‌پی تیم | پلتفرم خلاقیت دیجیتال</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
 
+:root{
+  --brand-300:#a4c0f0;
+  --brand-400:#7f9ee8;
+  --brand-500:#5983e0;
+  --brand-600:#4a6fc7;
+  --brand-rgb:89 131 224;
+  --bg:#07070d;
+  --bg2:#0a0a14;
+  --text:#f1f5f9;
+  --muted:#94a3b8;
+  --cyan:#06b6d4;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Vazirmatn',sans-serif}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+::selection{background:rgb(var(--brand-rgb)/.3);color:#f8fafc}
+
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 0);background-size:24px 24px}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 80% 50% at 50% -20%,rgb(var(--brand-rgb)/.15),transparent)}
+
+.header{position:fixed;top:0;width:100%;padding:16px 6%;display:flex;align-items:center;justify-content:space-between;z-index:100;background:rgba(7,7,13,.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06);transition:.3s;animation:slideDown .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.header.scrolled{padding:12px 6%;background:rgba(7,7,13,.95)}
+.logo{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:900;letter-spacing:.5px}
+.logo svg{width:28px;height:28px;animation:spinSlow 12s linear infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{font-size:13px;color:var(--muted);transition:.2s;position:relative}
+.nav a::after{content:"";position:absolute;bottom:-4px;right:0;width:0;height:2px;background:var(--brand-400);transition:.3s;border-radius:2px}
+.nav a:hover,.nav a.active{color:var(--text)}
+.nav a:hover::after,.nav a.active::after{width:100%}
+.nav-cta{background:linear-gradient(135deg,var(--brand-600),var(--brand-500));color:#fff !important;padding:8px 20px;border-radius:8px;font-size:12px;background-size:200% 200%;animation:btnGlow 3s ease infinite}
+@keyframes btnGlow{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+.nav-cta::after{display:none}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 25px rgb(var(--brand-rgb)/.4)}
+.menu-btn{display:none;flex-direction:column;gap:5px;padding:5px}
+.menu-btn span{width:22px;height:2px;background:#fff;transition:.3s}
+.menu-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu-btn.open span:nth-child(2){opacity:0}
+.menu-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:130px 6% 80px;text-align:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border:1px solid rgb(var(--brand-rgb)/.25);border-radius:50px;font-size:12px;color:var(--brand-300);margin-bottom:24px;background:rgb(var(--brand-rgb)/.06);animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .2s both}
+.hero-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brand-400);box-shadow:0 0 8px var(--brand-400);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.4}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+
+.hero h1{font-size:clamp(32px,6vw,64px);line-height:1.25;font-weight:900;margin-bottom:20px;max-width:850px;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .4s both}
+.gradient-text{background:linear-gradient(135deg,var(--brand-600),var(--brand-500),var(--cyan));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 4s linear infinite;display:inline-block;min-width:1ch}
+@keyframes shimmer{to{background-position:200% center}}
+.hero p{font-size:16px;color:var(--muted);max-width:600px;margin:0 auto 36px;line-height:1.9;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .55s both}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-bottom:20px;animation:fadeUp .8s cubic-bezier(.2,.8,.2,1) .7s both}
+.btn{padding:13px 30px;border-radius:8px;font-size:14px;font-weight:700;transition:.3s cubic-bezier(.34,1.56,.64,1);display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.btn-primary{background:linear-gradient(135deg,var(--brand-600),var(--brand-500));color:#fff;isolation:isolate}
+.btn-primary::after{content:"";position:absolute;inset:-3px;border-radius:inherit;background:linear-gradient(135deg,var(--brand-600),var(--brand-500),var(--cyan),var(--brand-600));background-size:300% 300%;animation:gradient 4s ease infinite;z-index:-1;opacity:0;transition:opacity .4s;filter:blur(12px)}
+.btn-primary:hover::after{opacity:.55}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid rgba(255,255,255,.12);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:rgb(var(--brand-rgb)/.5);background:rgb(var(--brand-rgb)/.08);transform:translateY(-1px)}
+@keyframes gradient{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+
+.btn::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:left .6s ease}
+.btn:hover::before{left:100%}
+
+.section{padding:100px 6%;position:relative}
+.section-head{text-align:center;margin-bottom:56px}
+.section-head small{font-size:12px;color:var(--brand-400);letter-spacing:2px;text-transform:uppercase;display:inline-block}
+.section-head h2{font-size:clamp(24px,4vw,40px);margin-top:10px;font-weight:900}
+.section-head h2 span{color:var(--brand-400);position:relative}
+.section-head h2 span::after{content:"";position:absolute;bottom:-4px;right:0;width:100%;height:2px;background:linear-gradient(90deg,var(--brand-400),var(--cyan));border-radius:2px;transform:scaleX(0);transform-origin:right;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.section-head.show h2 span::after{transform:scaleX(1)}
+
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;max-width:1000px;margin:0 auto;align-items:center}
+.about-text p{font-size:15px;color:var(--muted);margin-bottom:16px;line-height:2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.stat{border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:26px 12px;text-align:center;background:rgba(255,255,255,.02);transition:.35s cubic-bezier(.34,1.56,.64,1)}
+.stat:hover{transform:translateY(-4px) scale(1.03);border-color:rgb(var(--brand-rgb)/.35);background:rgba(255,255,255,.05);box-shadow:0 12px 30px -10px rgb(var(--brand-rgb)/.4)}
+.stat strong{display:block;font-size:28px;color:var(--brand-400);font-weight:900}
+.stat span{display:block;font-size:11px;color:var(--muted);margin-top:6px}
+
+.work-soon{max-width:520px;margin:0 auto;text-align:center;padding:70px 40px;border:1px dashed rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.02);position:relative;overflow:hidden}
+.work-soon::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgb(var(--brand-rgb)/.18),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(50px);pointer-events:none;animation:floatGlow 6s ease-in-out infinite}
+@keyframes floatGlow{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.15)}}
+.soon-icon{width:80px;height:80px;margin:0 auto 24px;border-radius:50%;background:rgb(var(--brand-rgb)/.1);border:1px solid rgb(var(--brand-rgb)/.25);display:flex;align-items:center;justify-content:center;color:var(--brand-300);position:relative;animation:pulseRing 2.5s ease-in-out infinite}
+.soon-icon svg{width:36px;height:36px}
+@keyframes pulseRing{0%,100%{box-shadow:0 0 0 0 rgb(var(--brand-rgb)/.35)}50%{box-shadow:0 0 0 18px rgb(var(--brand-rgb)/0)}}
+.work-soon h3{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin-bottom:12px;background:linear-gradient(135deg,var(--brand-400),var(--cyan));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 3s linear infinite;position:relative}
+.work-soon p{color:var(--muted);font-size:14px;position:relative;line-height:1.9}
+
+.team-wrap{max-width:850px;margin:0 auto}
+.team-item{display:flex;align-items:center;gap:20px;padding:24px 18px;border-bottom:1px solid rgba(255,255,255,.06);transition:.35s cubic-bezier(.34,1.56,.64,1);border-radius:10px;position:relative;overflow:hidden}
+.team-item::before{content:"";position:absolute;right:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,transparent,rgb(var(--brand-rgb)/.08));transition:width .4s ease}
+.team-item:hover::before{width:100%}
+.team-item:hover{background:rgba(255,255,255,.03);padding-right:26px}
+.team-num{font-size:12px;color:var(--brand-400);font-family:monospace;min-width:32px;transition:.3s;z-index:1}
+.team-item:hover .team-num{transform:scale(1.2);color:var(--cyan)}
+.team-name{font-size:18px;font-weight:700;flex:1;transition:.3s;z-index:1}
+.team-item:hover .team-name{color:var(--brand-300);letter-spacing:1px}
+.team-role{font-size:12px;color:var(--muted);z-index:1;transition:.3s}
+.team-item:hover .team-role{color:var(--text)}
+.team-arrow{color:var(--brand-400);opacity:0;transform:translateX(10px);transition:.3s;font-size:16px;z-index:1}
+.team-item:hover .team-arrow{opacity:1;transform:translateX(0)}
+
+.faq-wrap{max-width:750px;margin:0 auto}
+.faq-item{border:1px solid rgba(255,255,255,.06);border-radius:12px;margin-bottom:12px;background:rgba(255,255,255,.02);overflow:hidden;transition:.3s}
+.faq-item:hover{border-color:rgb(var(--brand-rgb)/.25)}
+.faq-item.open{border-color:rgb(var(--brand-rgb)/.35);background:rgb(var(--brand-rgb)/.04)}
+.faq-q{padding:18px 22px;font-size:14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.3s}
+.faq-q::after{content:"+";font-size:20px;color:var(--brand-400);transition:.3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg);color:var(--cyan)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1);padding:0 22px;font-size:13px;color:var(--muted);line-height:1.9}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 18px}
+
+.contact-box{max-width:780px;margin:0 auto;border-radius:20px;padding:56px 48px;text-align:center;position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.contact-box::before{content:"";position:absolute;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgb(var(--brand-rgb)/.2),transparent 70%);top:-200px;left:50%;transform:translateX(-50%);filter:blur(60px);pointer-events:none;animation:float 6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(-20px)}}
+.contact-box h2{font-size:clamp(22px,4vw,34px);margin-bottom:14px;position:relative}
+.contact-box h2 span{color:var(--brand-400)}
+.contact-box p{color:var(--muted);font-size:14px;margin-bottom:28px;position:relative}
+.contact-box .btn{position:relative}
+
+.footer{padding:40px 6% 28px;border-top:1px solid rgba(255,255,255,.06);text-align:center}
+.footer-links{display:flex;justify-content:center;gap:24px;margin-bottom:20px;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:var(--muted);transition:.2s}
+.footer-links a:hover{color:var(--brand-400)}
+.footer p{font-size:11px;color:#4b5563}
+
+.to-top{position:fixed;bottom:24px;left:24px;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--brand-600),var(--brand-500));color:#fff;display:flex;align-items:center;justify-content:center;z-index:99;opacity:0;visibility:hidden;transform:translateY(15px);transition:.35s;font-size:18px;box-shadow:0 8px 25px rgb(var(--brand-rgb)/.4)}
+.to-top.show{opacity:1;visibility:visible;transform:translateY(0)}
+.to-top:hover{transform:translateY(-3px)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:.8s cubic-bezier(.2,.8,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+@media(max-width:768px){
+  .nav{display:none;position:absolute;top:100%;right:0;width:100%;flex-direction:column;padding:24px;background:rgba(7,7,13,.98);border-bottom:1px solid rgba(255,255,255,.06);gap:20px}
+  .nav.open{display:flex}
+  .menu-btn{display:flex}
+  .about-wrap{grid-template-columns:1fr;gap:32px}
+  .hero{padding:110px 5% 60px}
+  .hero h1{font-size:30px}
+  .section{padding:70px 5%}
+  .contact-box{padding:36px 24px}
+  .work-soon{padding:50px 24px}
+  .team-item{gap:12px;padding:18px 10px}
+  .team-name{font-size:16px}
+  .team-arrow{display:none}
+  .btn{padding:11px 24px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="header">
+  <a href="#home" class="logo">
+    <span>جی‌پی تیم</span>
+  </a>
+  <button class="menu-btn" id="menuBtn"><span></span><span></span><span></span></button>
+  <nav class="nav" id="nav">
+    <a href="#home">خانه</a>
+    <a href="#about">درباره</a>
+    <a href="#work">نمونه‌کار</a>
+    <a href="#team">تیم</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-badge">گروه طراحی و خلاقیت دیجیتال</div>
+  <h1>ایده‌ها رو به <span class="gradient-text" id="changingText">تجربه دیجیتال</span> تبدیل می‌کنیم</h1>
+  <p>ما در جی‌پی تیم با ترکیب خلاقیت و دقت، تجربه‌های دیجیتال سریع، زیبا و کارآمد می‌سازیم.</p>
+  <div class="hero-actions">
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head reveal">
+    <small>درباره ما</small>
+    <h2>پشت هر طرح، یک <span>ایده</span> است</h2>
+  </div>
+  <div class="about-wrap">
+    <div class="about-text reveal">
+      <p>جی‌پی تیم یک گروه مستقل از طراحان و سازندگان دنیای دیجیتال است. ما روی ساخت تجربه‌هایی تمرکز می‌کنیم که هم زیبا باشند و هم کاربردی.</p>
+      <p>از اولین ایده تا جزئیات نهایی، هدف ما ارائه نتیجه‌ای دقیق، منسجم و متفاوت است.</p>
+    </div>
+    <div class="stats reveal">
+      <div class="stat"><strong>۳</strong><span>عضو تیم</span></div>
+      <div class="stat"><strong>۱۰۰٪</strong><span>کیفیت</span></div>
+      <div class="stat"><strong>∞</strong><span>ایده</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="work">
+  <div class="section-head reveal">
+    <small>نمونه‌کارها</small>
+    <h2>چیزهایی که <span>ساخته‌ایم</span></h2>
+  </div>
+  <div class="work-soon reveal">
+    <div class="soon-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+    </div>
+    <h3>به زودی</h3>
+    <p>در حال آماده‌سازی نمونه‌کارها هستیم</p>
+  </div>
+</section>
+
+<section class="section" id="team">
+  <div class="section-head reveal">
+    <small>اعضای تیم</small>
+    <h2>افرادی که پشت <span>جی‌پی تیم</span> هستند</h2>
+  </div>
+  <div class="team-wrap reveal">
+    <div class="team-item">
+      <span class="team-name">محمد</span>
+      <span class="team-role">طراح و توسعه‌دهنده</span>
+    </div>
+    <div class="team-item">
+      <span class="team-name">بنیامین</span>
+      <span class="team-role">طراح و توسعه‌دهنده</span>
+    </div>
+    <div class="team-item">
+      <span class="team-name">مبین</span>
+      <span class="team-role">طراح و توسعه‌دهنده</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="#home">خانه</a>
+    <a href="#about">درباره</a>
+    <a href="#work">نمونه‌کار</a>
+    <a href="#team">تیم</a>
+    <a href="#contact">تماس</a>
+  </div>
+  <p>تمامی حقوق برای جی‌پی تیم محفوظ است.</p>
+</footer>
+
+<button class="to-top" id="toTop">↑</button>
+
+<script>
+const header = document.getElementById('header');
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 30);
+  toTop.classList.toggle('show', window.scrollY > 500);
+});
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+const menuBtn = document.getElementById('menuBtn');
+const nav = document.getElementById('nav');
+menuBtn.addEventListener('click', () => {
+  nav.classList.toggle('open');
+  menuBtn.classList.toggle('open');
+});
+nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuBtn.classList.remove('open');
+}));
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal, .section-head').forEach(el => io.observe(el));
+
+const secs = document.querySelectorAll('section[id]');
+const links = document.querySelectorAll('.nav a');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if (window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + cur));
+});
+
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => q.parentElement.classList.toggle('open'));
+});
+
+const phrases = [
+  'تجربه دیجیتال',
+  'آینده روشن',
+  'هنر خلاق',
+  'ایده‌های نو',
+  'راه‌حل هوشمند',
+  'برند ماندگار',
+  'طراحی بی‌نظیر',
+  'تجربه کاربری'
+];
+const changeEl = document.getElementById('changingText');
+let phraseIdx = 0;
+let charIdx = phrases[0].length;
+let isDeleting = false;
+
+function typeLoop() {
+  const current = phrases[phraseIdx];
+  if (!isDeleting) {
+    charIdx++;
+    if (charIdx > current.length) {
+      isDeleting = true;
+      setTimeout(typeLoop, 1600);
+      return;
+    }
+  } else {
+    charIdx--;
+    if (charIdx === 0) {
+      isDeleting = false;
+      phraseIdx = (phraseIdx + 1) % phrases.length;
+      setTimeout(typeLoop, 300);
+      return;
+    }
+  }
+  changeEl.textContent = current.substring(0, charIdx);
+  setTimeout(typeLoop, isDeleting ? 50 : 100);
+}
+setTimeout(typeLoop, 1500);
+</script>
+
+</body>
+</html>
